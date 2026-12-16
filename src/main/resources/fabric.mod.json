@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "geminibridge",
+  "version": "${version}",
+  "name": "Gemini Bridge for SecondBrain",
+  "description": "Lets SecondBrain use Google AI Studio (Gemini) API keys.",
+  "environment": "*",
+  "entrypoints": { "main": ["com.example.geminibridge.GeminiBridge"] },
+  "mixins": ["geminibridge.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.11",
+    "secondbrain": "*"
+  }
+}

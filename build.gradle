@@ -1,0 +1,38 @@
+plugins {
+    id "fabric-loom" version "1.14-SNAPSHOT"
+}
+
+version = project.mod_version
+group = "com.example"
+base { archivesName = "geminibridge" }
+
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository { maven { url = "https://api.modrinth.com/maven" } }
+        filter { includeGroup "maven.modrinth" }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // SecondBrain 3.1.7 (compile only; players install the real mod)
+    modCompileOnly "maven.modrinth:CfgaDAdq:ncDgOmL5"
+
+    // simple-openai is bundled inside SecondBrain; needed only to compile the mixin
+    compileOnly "io.github.sashirestela:simple-openai:3.9.0"
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") { expand "version": project.version }
+}
